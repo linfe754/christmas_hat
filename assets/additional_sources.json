@@ -1,0 +1,42 @@
+[
+  {
+    "id": "knit",
+    "file": "knit.png",
+    "source": "https://pngimg.com/image/39358",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG58.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com"
+  },
+  {
+    "id": "holly",
+    "file": "holly.png",
+    "source": "https://pngimg.com/image/39315",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG15.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com"
+  },
+  {
+    "id": "green",
+    "file": "green.png",
+    "source": "https://pngimg.com/image/39325",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG25.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com"
+  },
+  {
+    "id": "velvet",
+    "file": "velvet.png",
+    "source": "https://pngimg.com/image/39393",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG93.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com"
+  },
+  {
+    "id": "long_tail",
+    "file": "long_tail.png",
+    "source": "https://pngimg.com/image/39361",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG61.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com"
+  }
+]

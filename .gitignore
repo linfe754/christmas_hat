@@ -1,0 +1,66 @@
+# Local environments and caches
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Personal photographs, projects, analysis, outputs and model weights
+raw/*
+!raw/.gitkeep
+outputs/
+models/
+work/
+*.onnx
+*.tflite
+*.task
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.zip
+
+# No photographs, images or media are published
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.tif
+*.tiff
+*.bmp
+*.gif
+*.avif
+*.jfif
+*.jpe
+*.svg
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# Photo-specific development experiments retained locally
+/christmas_hats/refine_team.py
+/gpu/prawns.py
+/gpu/shrimp_asset.py
+
+# Credentials and editor/system files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials*.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

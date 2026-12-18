@@ -1,0 +1,23 @@
+[project]
+name = "christmas-hats-gpu"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.8.0",
+    "diffusers==0.35.1",
+    "transformers==4.56.2",
+    "accelerate==1.10.1",
+    "huggingface-hub==0.35.3",
+    "safetensors>=0.6,<0.7",
+    "numpy>=2.0,<2.3",
+    "pillow>=11.3,<12",
+    "scipy>=1.16,<1.17",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

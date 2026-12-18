@@ -1,0 +1,80 @@
+[
+  {
+    "file": "santa_hat_stock.png",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG5.png",
+    "license": "CC BY-NC 4.0",
+    "sha256": "4cf397961ac35c508d1c9f28990724c3d9bde4fd9368dfa96695ce9bba807334"
+  },
+  {
+    "id": "knit",
+    "file": "knit.png",
+    "source": "https://pngimg.com/image/39358",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG58.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "sha256": "d53fe10730f4410c2ea822b948362b9df9079f71d7ee2f37475664cfde97a7e5"
+  },
+  {
+    "id": "holly",
+    "file": "holly.png",
+    "source": "https://pngimg.com/image/39315",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG15.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "sha256": "7ec6fae81fc9fdb15192ec7f148435ba4c588bad8dd877c2ae254c31576530ce"
+  },
+  {
+    "id": "green",
+    "file": "green.png",
+    "source": "https://pngimg.com/image/39325",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG25.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "sha256": "1039bdb241fb7da47c9f984cbc7bf2cb297d414cb779bec331c8296f651563e0"
+  },
+  {
+    "id": "velvet",
+    "file": "velvet.png",
+    "source": "https://pngimg.com/image/39393",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG93.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "sha256": "74547d9c7576fe4b2eb59e7b28b7b96e751574375524beedf422f60c85629564"
+  },
+  {
+    "id": "long_tail",
+    "file": "long_tail.png",
+    "source": "https://pngimg.com/image/39361",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG61.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "sha256": "a2342d22baa1fa30a9bcf6cc7e35bf697a37a70ef27033c875e732c255b05832"
+  },
+  {
+    "id": "plush",
+    "source": "https://pngimg.com/image/39389",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG89.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "file": "plush.png",
+    "sha256": "a90eb853b9c53addffcd887cd303861db434faf7b228c2c53085f399d6abeeda"
+  },
+  {
+    "id": "soft_plush",
+    "source": "https://pngimg.com/image/39378",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG78.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "file": "soft_plush.png",
+    "sha256": "2f7540881e4208fb7e1a9a2416857bd897d3c2a3105044318cda96fdb4664ee3"
+  },
+  {
+    "id": "velvet_photo",
+    "source": "https://pngimg.com/image/39360",
+    "download": "https://pngimg.com/uploads/santa_hat/santa_hat_PNG60.png",
+    "license": "CC BY-NC 4.0",
+    "credit": "PNGimg.com",
+    "file": "velvet_photo.png",
+    "sha256": "ff316c0029bf89f5baace13b9870f3b11fd0babf6a49473e1d842f2fb1ec4755"
+  }
+]

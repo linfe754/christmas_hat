@@ -1,0 +1,20 @@
+[project]
+name = "christmas-hats"
+version = "0.1.0"
+description = "Local accessory compositing with reviewed facial masks and deterministic pixel validation"
+requires-python = ">=3.12"
+dependencies = [
+    "gradio",
+    "mediapipe",
+    "numpy",
+    "opencv-contrib-python>=5.1.0.95",
+    "pillow",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
