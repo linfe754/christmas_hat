@@ -12,55 +12,38 @@ That became the objective of this project: preserve the photograph and build the
 
 ## Thinking like a Photoshop user
 
-I used to love editing photographs in Photoshop. The workflow I wanted was familiar: keep the original layer, put accessories on separate layers, transform them, work on masks, adjust colours and blend the edges.
+I used to love editing photographs in Photoshop. The workflow I wanted was familiar: preserve the original layer, add accessories on separate layers, transform them, refine masks, then match colours and blend the edges.
 
-This project explores how much of that workflow I could express through natural language and implement with today's tools. Instructions such as "lower this brim", "make the hat a little wider", "put this person in front" or "close the gap sideways, without pulling the hat down" drove many of the changes.
+I explored how much of that I could express through natural language: "lower this brim", "make the hat wider", "put this person in front" or "close the gap sideways, without pulling the hat down". I shared close-up screenshots, reviewed each person and pointed out what still looked wrong.
 
-Natural language helped turn those intentions into code quickly. My Photoshop knowledge still mattered. I needed to recognise a bad mask, incorrect layer order, a floating brim, an exposed strip of hair or a white trim that was too bright. My computer vision and computer science background helped translate those observations into geometry, alpha compositing, immutable data and checks that a program could enforce.
+I also worked directly in the interface. I adjusted position, size and rotation through numeric controls, and used the Protect/Unprotect brushes to refine masks myself. We went back and forth between my manual edits, visual feedback and code changes. Several apparent hat problems turned out to be mask problems, which I corrected by brushing the boundary.
 
-The result was a collaboration between visual judgement, domain knowledge and natural-language programming. It was not a single successful prompt.
+My Photoshop experience helped me recognise floating hats, incorrect overlaps, exposed hair and trims that were too bright. My computer vision and computer science background helped translate those observations into geometry, alpha compositing and deterministic checks. Natural language made implementation faster, while my own visual judgement and hands-on adjustments remained part of the editing process.
 
-| Photoshop idea | Implementation here |
-|---|---|
-| Original layer | Immutable decoded RGB image and unchanged source file |
-| Accessory layers | Separate transparent hat assets |
-| Layer masks | Reviewed face protection and authorised edit regions |
-| Free Transform / Warp | Position, scale, rotation and fitted brim curves |
-| Layer order | Explicit back-to-front compositing |
-| Colour adjustments | Per-person exposure, saturation and colour matching |
-| Edge and shadow work | Alpha cleanup, fur integration and limited contact shadows |
-| Checking the result | NumPy pixel comparisons and PNG reload validation |
+## Face protection, with a precise boundary
 
-## What the preservation guarantee actually means
+Every render starts from the original decoded photograph. Separate hat layers are transformed and composited only inside authorised accessory and contact-shadow regions.
 
-Every render starts from the original decoded photograph. The application never uses a regenerated whole photograph as its final output.
+The guarantee applies to the **current reviewed protection mask**. Protected pixels override the hats. Releasing mask pixels authorises changes there; upper-forehead and scalp coverage was explicitly reviewed during fitting. The program cannot know whether I accidentally unprotected part of a face.
 
-Only pixels in the authorised accessory and contact-shadow regions may change. Protected pixels always take priority over a hat, even if that leaves an awkward edge that needs further fitting.
+Where both eyes remain protected, their pixels stay at their original coordinates, preserving their appearance and spacing exactly.
 
-The guarantee applies to the **current reviewed protection mask**. The program cannot decide whether a user accidentally released part of a face. During fitting, upper-forehead and scalp coverage was explicitly reviewed; reducing protection authorises changes in those pixels. Eyes, expressions, glasses and other features stay exact wherever they remain protected.
+Export is blocked unless these checks pass:
 
-When both eyes are protected, their original pixels remain at their original coordinates. We are preserving their appearance and spacing in the source image, rather than asking a model to reproduce something visually similar.
+- Zero changed pixels inside protection or outside authorised edit regions.
+- No overlap between authorised edits and protection.
+- Original dimensions retained.
+- Lossless PNG reloaded and validated against the original decoded image.
 
-Exports must pass these checks:
+These checks prove preservation within the reviewed masks. They do not prove that a mask is anatomically correct or that a hat looks natural.
 
-- Zero changed pixels inside the protection mask.
-- Zero changed pixels outside the authorised edit mask.
-- No overlap between authorised edit regions and facial protection.
-- Identical image dimensions.
-- Lossless PNG export, reloaded and checked against the original decoded image.
+## How we worked through it
 
-Export is blocked when the preservation checks fail. These checks prove pixel preservation within the chosen masks; they do not prove that the masks are anatomically correct or that the hats look realistic.
+We started with multiscale face detection, landmarks and conservative masks. Automatic placement gave us a starting point; I then reviewed all seven people and iterated on brim height, width, tilt and layer order through a mixture of instructions, numeric adjustments and brushing.
 
-## How the experiment developed
+The interface grew around that interaction: zoom, pan, Apply, Undo, Redo and saved checkpoints made precise corrections practical. Photographic assets, local colour matching, conservative crown orientation and fur-edge work improved integration. Pixel validation accompanied rendering and export, and saved projects were reopened to check reproducibility.
 
-1. **Detect and protect.** Multiscale face detection and facial landmarks located the people, including smaller faces in the background. Conservative masks provided the starting protection.
-2. **Place the hats.** Transparent assets were positioned and fitted to head contours. Manual position, size and rotation controls remained essential.
-3. **Review each person.** We adjusted brim height, width, hairline contact and overlapping layers. Several apparent hat problems turned out to be mask problems.
-4. **Make masks editable.** Protect/unprotect brushes, zoom, pan, Apply, Undo, Redo and saved checkpoints made precise corrections possible. Editing and saving problems found during use were fixed along the way.
-5. **Work on integration.** Photographic assets, local lighting adjustments, conservative landmark-based crown orientation, translucent-edge cleanup and contact shading improved the result.
-6. **Validate repeatedly.** Pixel checks accompanied rendering and export. Saved projects were reopened to verify that they reproduced their checkpoint PNGs.
-
-We also explored accessory-only local diffusion on an NVIDIA RTX 4070 Laptop GPU. Generated crops were restricted by masks and composited back onto the original. The later deterministic realism pass reused photographic assets without regenerating any people.
+We also explored masked, accessory-only diffusion on an NVIDIA RTX 4070 Laptop GPU. Generated crops were composited back onto the original. The later deterministic realism pass reused photographic assets without regenerating people.
 
 A separate oversized-prawn joke made its way into the process too. That edit stayed separate from the serious team photograph.
 
